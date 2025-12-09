@@ -1,3 +1,8 @@
+.carousel .thumbnail .item .content .littleTitle{
+    color: var(--text-color-second);
+    text-shadow: 0 5px 10px #0004;
+}
+
 .nav-option{
     color: var(--text-color-second);
 }
