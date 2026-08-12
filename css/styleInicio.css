@@ -1,30 +1,30 @@
+h1 {
+    font-size: clamp(1rem, calc(2vw + 1rem), 3rem);
+    margin: 0 !important;
+}
+
 .banner{
-    display: grid; /* Convierte el contenedor del banner en un contenedor de cuadrícula (grid). */
-    grid-template-columns: 60% 40%; /* Define dos columnas en la cuadrícula: la primera columna ocupa el 70% del ancho disponible y la segunda columna ocupa el 30%. */
-    border-bottom: var(--border); /* Aplica el borde definido en la variable CSS --border al borde inferior del contenedor del banner. */
-    padding: 20px; /* Agrega un espacio de 50 píxeles debajo del contenido del banner. */
-    min-height: calc(100vh); /* Establece la altura mínima del contenedor del banner para que sea igual a la altura completa de la ventana gráfica (viewport). */
-    align-items: center; /* opcional, centra verticalmente si lo necesitas */
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    border-bottom: var(--border);
+    padding: 20px;
+    min-height: 100dvh;
+    align-items: center;
 }
 
-.banner .content{
-    text-align: justify; /* Justifica el texto dentro del contenedor de contenido del banner, alineando ambos lados del texto con los márgenes izquierdo y derecho. */
-    padding-right: 50px; /* Agrega un espacio de 70 píxeles a la derecha del contenido dentro del contenedor del banner. */
-    padding-left: 50px; /* Agrega un espacio de 70 píxeles a la izquierda del contenido dentro del contenedor del banner. */
-}
-
-.banner .content h1{
-    font-size: 3.5em; /* Establece el tamaño de la fuente del encabezado h1 dentro del contenedor de contenido del banner a 3.5 veces el tamaño de la fuente base. */
-    margin: 0; /* Elimina el margen predeterminado alrededor del encabezado h1. */
+.banner .content {
+    font-size: clamp(0.5rem, calc(2vw + 0.5rem), 1.5rem);
+    margin: 100px 10px;
+    text-align: justify;
 }
 
 .gradientText{
-    display: inline-block; /* Convierte el contenedor del texto con efecto de degradado en un elemento de bloque en línea, lo que permite aplicar estilos de bloque mientras se mantiene en línea con el texto circundante. */
-    background-image: var(--gradient); /* Aplica el gradiente definido en la variable CSS --gradient como fondo del contenedor del texto con efecto de degradado. */
-        -webkit-background-clip: text; /* Utiliza la propiedad -webkit-background-clip para recortar el fondo al área del texto, lo que permite que el gradiente se aplique solo al texto. */
-        -webkit-text-fill-color: transparent; /* Hace que el color del texto sea transparente, permitiendo que el fondo (el gradiente) sea visible a través del texto. */
+    display: inline-block;
+    background-image: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
 }
-
+›
 .job::before{ /* Utiliza el pseudo-elemento ::before para insertar contenido antes del contenido real del elemento con la clase "job". */
     content: attr(data-job1); /* Inserta el contenido del atributo personalizado data-job1 como el contenido del pseudo-elemento ::before. */
     overflow: hidden; /* Oculta cualquier contenido que se desborde del contenedor del pseudo-elemento ::before. */
@@ -96,47 +96,41 @@
 }
 
 .banner .avatar img{
-    width: 70%; /* Establece el ancho de la imagen del avatar dentro del contenedor del banner al 90% del ancho del contenedor padre. */
+    width: 70%;
 }
 
 .banner .avatar{
-    text-align: center; /* Centra el contenido de texto dentro del contenedor del avatar. */
-    position: relative; /* Establece la posición del contenedor del avatar como relativa, lo que permite posicionar elementos hijos de manera absoluta en relación con este contenedor. */
-    display: flex; /* Utiliza un contenedor flexible para el contenedor del avatar, permitiendo una disposición en línea de su contenido. */
-    justify-content: center; /* Centra horizontalmente el contenido dentro del contenedor del avatar. */
-    align-items: end; /* Alinea verticalmente el contenido al final dentro del contenedor del avatar. */
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
 }
 
 .banner .avatar::before{
-    position: absolute; /* Establece la posición del pseudo-elemento ::before como absoluta, permitiendo posicionarlo en relación con el contenedor del avatar. */
-    width: 90%; /* Establece el ancho del pseudo-elemento ::before al 90% del ancho del contenedor padre (el contenedor del avatar). */
-    height: 80%; /* Establece la altura del pseudo-elemento ::before al 80% de la altura del contenedor padre (el contenedor del avatar). */
-    box-shadow: var(--box-shadow); /* Aplica la sombra definida en la variable CSS --box-shadow al pseudo-elemento ::before. */
-    content: ''; /* Define un contenido vacío para el pseudo-elemento ::before, lo que es necesario para que se renderice. */
-    bottom: 0; /* Posiciona el pseudo-elemento ::before en la parte inferior del contenedor del avatar. */
-    z-index: -1; /* Establece el índice z del pseudo-elemento ::before a -1, lo que lo coloca detrás del contenido principal del contenedor del avatar. */ 
+    position: absolute;
+    width: 90%;
+    height: 80%;
+    box-shadow: var(--box-shadow);
+    content: '';
+    bottom: 0;
+    z-index: -1;
 }
 
-@media screen and (max-width: 1024px){ /* Media query para pantallas con un ancho máximo de 1024 píxeles */
-    .banner .content h1{ /* Estilos para el encabezado h1 dentro del contenedor .content en el banner */
-        font-size: 1.5em; /* Establece el tamaño de la fuente del encabezado h1 a 1.5 veces el tamaño de la fuente base. */
-    }
-}
-
-@media screen and (max-width: 767px){ /* Media query para pantallas con un ancho máximo de 767 píxeles */
-    .banner{ /* Estilos para el contenedor .banner */
-        grid-template-columns: 1fr; /* Cambia la plantilla de columnas a una sola columna que ocupa todo el ancho disponible. */
+@media screen and (max-width: 440px){
+    .banner{
+        grid-template-columns: 1fr;
     }
 }
 
 .dark .banner .content h1{
-    color: var(--text-color); /* Establece el color del texto del encabezado h1 dentro del contenedor .content en el banner a blanco (#fff) en modo oscuro. */
+    color: var(--text-color);
 }
 
 .dark .banner .content p{
-    color: var(--light-text); /* Establece el color del texto del párrafo dentro del contenedor .content en el banner a un tono claro en modo oscuro. */
+    color: var(--light-text);
 }
 
 .dark .banner .content .find h3{
-    color: var(--light-text); /* Establece el color del texto del encabezado h3 dentro del contenedor .find en el banner a blanco (#fff) en modo oscuro. */
+    color: var(--light-text);
 }
