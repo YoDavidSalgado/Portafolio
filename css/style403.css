@@ -54,28 +54,6 @@ header .nav-option:hover {
     margin-top:-50px;
 }
 
-.page_403 .container { 
-    margin: auto;
-}
-
-@media (min-width:768px) {
-    .page_403 .container {
-        width:750px;
-    }
-}
-
-@media (min-width:992px) {
-    .page_403 .container {
-        width:970px;
-    }
-}
-
-@media (min-width:1200px) {
-    .page_403 .container {
-        width:1170px;
-    }
-}
-
 .page_403 .row {
     margin-right:-15px;
     margin-left:-15px;
@@ -107,7 +85,21 @@ header .nav-option:hover {
     font-size:30px;
 }
 
-@media (min-width:768px) {
+.page_403 .container { 
+    margin: auto;
+}
+
+@media (max-width: 440px) {
+    .page_403 .container {
+        width: 420px;
+    }
+
+    .four_zero_four_bg {
+        background-size: 420px;
+    }
+}
+
+@media (min-width: 768px) {
     .page_403 .col-sm-12,
     .page_403 .col-sm-10 {
         float:left;
@@ -124,4 +116,21 @@ header .nav-option:hover {
     .page_403 .col-sm-offset-1 {
         margin-left:8.33333333%;
     }
+
+    .page_403 .container {
+        width: 750px;
+    }
 }
+
+@media (min-width:992px) {
+    .page_403 .container {
+        width: 970px;
+    }
+}
+
+@media (min-width:1200px) {
+    .page_403 .container {
+        width: 1170px;
+    }
+}
+
