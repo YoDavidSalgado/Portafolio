@@ -89,7 +89,7 @@ header .nav-option:hover {
     margin: auto;
 }
 
-@media (max-width: 440px) {
+@media screen and (max-width: 500px) {
     .page_403 .container {
         width: 420px;
     }
