@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap');
+
+header .nav-option:hover {
+    color: var(--main-color-second);
+}
+
+.page_403 { 
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--bg-color); 
+    font-family: 'Arvo', serif;
+}
+
+.page_403 h1,
+.page_403 h3 {
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.page_403 p {
+    margin: 0 0 10px;
+}
+
+.page_403 img { 
+    width:100%;
+}
+
+.four_zero_four_bg {
+    background-image: url("../img/img1_403_transparente.gif");
+    height: 400px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.four_zero_four_bg h1 {
+    font-size: 80px;
+}
+ 
+.link_403 {			 
+    color: var(--text-color-second);
+    padding: 10px 20px;
+    background: var(--main-color-second);
+    margin: 20px 0;
+    display: inline-block;
+    border-radius: var(--borderRadiusBox);
+}
+
+.contant_box_403 { 
+    margin-top:-50px;
+}
+
+.page_403 .container { 
+    margin: auto;
+}
+
+@media (min-width:768px) {
+    .page_403 .container {
+        width:750px;
+    }
+}
+
+@media (min-width:992px) {
+    .page_403 .container {
+        width:970px;
+    }
+}
+
+@media (min-width:1200px) {
+    .page_403 .container {
+        width:1170px;
+    }
+}
+
+.page_403 .row {
+    margin-right:-15px;
+    margin-left:-15px;
+}
+
+.page_403 .row::before,
+.page_403 .row::after {
+    display:table;
+    content:" ";
+}
+
+.page_403 .row::after {
+    clear:both;
+}
+
+.page_403 .col-sm-12,
+.page_403 .col-sm-10 {
+    position:relative;
+    min-height:1px;
+    padding-right:15px;
+    padding-left:15px;
+}
+
+.page_403 .text-center {
+    text-align:center;
+}
+
+.page_403 .h2 {
+    font-size:30px;
+}
+
+@media (min-width:768px) {
+    .page_403 .col-sm-12,
+    .page_403 .col-sm-10 {
+        float:left;
+    }
+
+    .page_403 .col-sm-12 {
+        width:100%;
+    }
+
+    .page_403 .col-sm-10 {
+        width:83.33333333%;
+    }
+
+    .page_403 .col-sm-offset-1 {
+        margin-left:8.33333333%;
+    }
+}

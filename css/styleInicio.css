@@ -7,15 +7,21 @@ h1 {
     display: grid;
     grid-template-columns: 3fr 2fr;
     border-bottom: var(--border);
-    padding: 20px;
-    min-height: 100dvh;
+    margin: clamp(0.5rem, 1.5vw, 1.5rem);
     align-items: center;
 }
 
 .banner .content {
-    font-size: clamp(0.5rem, calc(2vw + 0.5rem), 1.5rem);
-    margin: 100px 10px;
     text-align: justify;
+    padding: 
+        clamp(5rem, 10vh, 6rem)
+        clamp(0.2rem, 8vw, 20rem)
+        clamp(0.2rem, 0.6vh, 1rem)
+        clamp(0.2rem, 8vw, 20rem);
+}
+
+.textoBienvenido {
+    font-size: clamp(0.5rem, 1.5vw, 2rem);
 }
 
 .gradientText{
@@ -24,7 +30,7 @@ h1 {
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
 }
-›
+
 .job::before{ /* Utiliza el pseudo-elemento ::before para insertar contenido antes del contenido real del elemento con la clase "job". */
     content: attr(data-job1); /* Inserta el contenido del atributo personalizado data-job1 como el contenido del pseudo-elemento ::before. */
     overflow: hidden; /* Oculta cualquier contenido que se desborde del contenedor del pseudo-elemento ::before. */
@@ -50,26 +56,30 @@ h1 {
     }
 }
 
+.banner .content .cuerpoTexto {
+    font-size: clamp(0.5rem, calc(2vw + 0.5rem), 1rem);
+}
+
 .find{
-    margin-top: 50px; /* Agrega un margen superior de 50 píxeles al contenedor con la clase "find". */
+    margin-top: 50px;
 }
 
 .find ul{
-    padding: 0; /* Elimina cualquier espacio interno predeterminado del elemento ul. */
-    list-style: none; /* Elimina los estilos de lista predeterminados del elemento ul. */
-    display: flex; /* Utiliza un contenedor flexible para los elementos de la lista, permitiendo una disposición en línea. */
+    padding: 0;
+    list-style: none;
+    display: flex;
 }
 
 .find ul li{
-    width: 170px; /* Establece un ancho fijo de 170 píxeles para cada elemento de la lista dentro del contenedor con la clase "find". */
-    height: 50px; /* Establece una altura fija de 50 píxeles para cada elemento de la lista dentro del contenedor con la clase "find". */
-    box-shadow: var(--box-shadow); /* Aplica la sombra definida en la variable CSS --box-shadow a cada elemento de la lista. */
-    margin: 10px; /* Agrega un margen de 10 píxeles alrededor de cada elemento de la lista. */
-    border-radius: 10px; /* Aplica un borde redondeado de 10 píxeles a cada elemento de la lista. */
-    display: flex; /* Utiliza un contenedor flexible para cada elemento de la lista, permitiendo una disposición en línea de su contenido. */
+    width: 170px;
+    height: 50px;
+    box-shadow: var(--box-shadow);
+    margin: 10px;
+    border-radius: var(--borderRadiusBox);
+    display: flex;
     justify-content: center; /* Centra horizontalmente el contenido dentro de cada elemento de la lista. */
     align-items: center; /* Centra verticalmente el contenido dentro de cada elemento de la lista. */
-    transition: 0.5s; /* Aplica una transición suave de 0.5 segundos para cualquier cambio en las propiedades del elemento de la lista. */
+    transition: 0.5s;
 }
 
 .find ul li a {
@@ -83,20 +93,20 @@ h1 {
 
 
 .find ul li:hover{
-    background-image: var(--gradient); /* Aplica el gradiente definido en la variable CSS --gradient como fondo del elemento de la lista cuando se pasa el cursor sobre él. */
+    background-image: var(--gradient);
 }
 
 .find ul li a:hover{
-    color: #fff; /* Cambia el color del texto del enlace a blanco (#fff) cuando se pasa el cursor sobre el elemento de la lista. */
+    color: #fff;
 }
 
 .find ul li .icon {
-    font-size: 30px; /* Establece el tamaño de la fuente del icono dentro del elemento de la lista a 30 píxeles. */
-    margin-right: 5px; /* Agrega un margen derecho de 5 píxeles al icono dentro del elemento de la lista. */
+    font-size: 30px; 
+    margin-right: 5px;
 }
 
 .banner .avatar img{
-    width: 70%;
+    width: 90%;
 }
 
 .banner .avatar{
@@ -118,8 +128,16 @@ h1 {
 }
 
 @media screen and (max-width: 440px){
-    .banner{
+    .banner {
         grid-template-columns: 1fr;
+    }
+
+    .banner .content {
+        padding: 6rem 0.2rem;
+    }
+
+    .textoBienvenido {
+        font-size: 1rem;
     }
 }
 
