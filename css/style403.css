@@ -91,11 +91,11 @@ header .nav-option:hover {
 
 @media screen and (max-width: 500px) {
     .page_403 .container {
-        width: 420px;
+        width: 360px;
     }
 
     .four_zero_four_bg {
-        background-size: 420px;
+        background-size: 120%;
     }
 }
 
