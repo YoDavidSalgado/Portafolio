@@ -71,23 +71,23 @@ h1 {
 }
 
 .find ul li{
-    width: 170px;
+    width: clamp(1rem, 40vw, 10rem);
     height: 50px;
     box-shadow: var(--box-shadow);
     margin: 10px;
     border-radius: var(--borderRadiusBox);
     display: flex;
-    justify-content: center; /* Centra horizontalmente el contenido dentro de cada elemento de la lista. */
-    align-items: center; /* Centra verticalmente el contenido dentro de cada elemento de la lista. */
+    justify-content: center; 
+    align-items: center; 
     transition: 0.5s;
 }
 
 .find ul li a {
-    display: flex; /* Utiliza un contenedor flexible para el enlace dentro de cada elemento de la lista, permitiendo una disposición en línea de su contenido. */
+    display: flex;
     align-items: center; /* Centra verticalmente el contenido dentro del enlace. */
     justify-content: center; /* opcional si quieres centrar en horizontal también */
-    width: 100%; /* Establece el ancho del enlace para que ocupe todo el ancho del elemento de la lista. */
-    height: 100%; /* Establece la altura del enlace para que ocupe toda la altura del elemento de la lista. */
+    width: 100%;
+    height: 100%;
     gap: 8px; /* separa icono y texto */
 }
 
@@ -138,6 +138,10 @@ h1 {
 
     .textoBienvenido {
         font-size: 1rem;
+    }
+
+    .find ul {
+        justify-content: center;
     }
 }
 
