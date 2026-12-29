@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap');
 
+.is-hidden {
+    display: none !important;
+}
+
 header .nav-option:hover {
     color: var(--main-color-second);
 }

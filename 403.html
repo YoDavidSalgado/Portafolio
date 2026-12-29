@@ -51,28 +51,54 @@
     </div>
 </header>
 
-<section class="page_403">
-	<div class="container">
-		<div class="row">	
-		<div class="col-sm-12 ">
-		<div class="col-sm-10 col-sm-offset-1  text-center">
-		<div class="four_zero_four_bg">
-			<h1 class="text-center ">403</h1>
-		</div>
-		
-	<div class="contant_box_403">
-		<h3 class="h2">
-		Lo sentimos!
-		</h3>
-		
-		<p>La página que buscas tiene acceso restringido!</p>
-		
-		<a href="index.html" class="link_403">Ir a perfil</a>
-	</div>
-		</div>
-		</div>
-		</div>
-	</div>
-</section>
+    <section class="page_403">
+        <div class="container">
+            <div class="row">	
+            <div class="col-sm-12 ">
+            <div class="col-sm-10 col-sm-offset-1  text-center">
+            <div class="four_zero_four_bg">
+                <h1 class="text-center ">403</h1>
+            </div>
+            
+        <div class="contant_box_403">
+            <h3 class="h2">
+            Lo sentimos!
+            </h3>
+            
+            <p>La página que buscas tiene acceso restringido!</p>
+            
+            <a id = "profileLink" href="index.html" class="link_403">Ir a perfil</a>
+            
+            <section 
+                id = "contabilidadLocal"
+                class = "contabilidad-local"
+                hidden
+                aria-labelledby = "contabilidadTitulo"
+            >
+                <h3 id = "contabilidadTitulo">Contabilidad personal</h3>
+                <p>Inicia sesión para consultar tu información financiera local.</p>
+        
+                <div id = "googleBtn"></div>
+        
+                <p 
+                    id = "contabilidadStatus"
+                    role = "status"
+                    aria-live = "polite"
+                ></p>
+
+                <button id = "logoutButton" type = "button" hidden>
+                    Cerrar sesión
+                </button>
+        
+                <pre id = "contabilidadData" hidden></pre>
+            </section>
+        </div>
+            </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <script src = "js/appContabilidad.js"></script>
 </body>
 </html>
