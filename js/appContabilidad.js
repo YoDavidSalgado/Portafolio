@@ -24,14 +24,45 @@ if (LOCAL_ORIGINS.has(window.location.origin)) {
 
     const accountingData = document.getElementById('contabilidadData');
     const logoutButton = document.getElementById('logoutButton');
-    if (!googleButton || !status || !accountingData || !logoutButton) {
+    const extractoForm = document.getElementById('extractoForm');
+    const mesExtracto = document.getElementById('mesExtracto');
+    const anoExtracto = document.getElementById('anoExtracto');
+    const tablaContenedor = document.getElementById('extractoTablaContenedor');
+    const extractoFilas = document.getElementById('extractoFilas');
+    const generatePdfButton = document.getElementById('generatePdfButton');
+    const pdfHeader = document.getElementById('pdfHeader');
+    const pdfPeriod = document.getElementById('pdfPeriod');
+    const pdfGenerateAt = document.getElementById('pdfGeneratedAt');
+    if (
+        !googleButton || 
+        !status || 
+        !accountingData || 
+        !logoutButton ||
+        !extractoForm ||
+        !mesExtracto ||
+        !anoExtracto ||
+        !tablaContenedor ||
+        !extractoFilas ||
+        !generatePdfButton ||
+        !pdfHeader ||
+        !pdfPeriod ||
+        !pdfGenerateAt
+    ) {
         throw new Error('Faltan elementos de Contabilidad en 403.html');
     }
 
     googleButton.classList.add('is-hidden');
 
-    async function loadAccountingData() {
-        const apiResponse = await fetch (`${API_BASE_URL}/api/kpis/resumen`, {
+    const currencyFormatter = new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    });
+
+    async function loadAccountingData(mes, ano) {
+        const params = new URLSearchParams({mes, ano});
+        const apiResponse = await fetch (`${API_BASE_URL}/api/kpis/resumen?${params}`, {
             credentials: 'include'
         });
 
@@ -43,10 +74,98 @@ if (LOCAL_ORIGINS.has(window.location.origin)) {
             );
         }
 
-        status.textContent = `Consulta autorizada para ${result.usuario}.`;
-        accountingData.textContent = JSON.stringify(result.data,null, 2);
-        accountingData.hidden = false;
+        if (!Array.isArray(result.data)) {
+            throw new Error('La respuesta de la API no contiene una lista de movimientos.');
+        }
+
+        const columnas = [
+            'Deudor',
+            'Acreedor',
+            'Compra',
+            'Cuota',
+            'Valor',
+            'DiaPago',
+            'Entidad'
+        ];
+
+        extractoFilas.replaceChildren();
+
+        if (result.data.length === 0) {
+            const fila = document.createElement('tr');
+            const celda = document.createElement('td');
+
+            celda.colSpan = columnas.length;
+            celda.textContent = 'No hay movimientos para el periodo seleccionado.';
+            fila.append(celda);
+            extractoFilas.append(fila);
+        } else {
+            for (const movimiento of result.data) {
+                const fila = document.createElement('tr');
+
+                for (const columna of columnas) {
+                    const celda = document.createElement('td');
+                    const valor = movimiento[columna];
+
+                    if (valor === null || valor === undefined) {
+                        celda.textContent = '';
+                    } else if (columna === 'Valor') {
+                        const valorNumerico = Number(valor);
+
+                        if (!Number.isFinite(valorNumerico)) {
+                            throw new Error('La API devolvió un valor de moneda no númerico.');
+                        }
+
+                        celda.textContent = currencyFormatter.format(valorNumerico);
+                    } else {
+                        celda.textContent = String(valor);
+                    }
+
+                    fila.append(celda);
+                }
+
+                extractoFilas.append(fila);
+            }
+        }
+
+        tablaContenedor.hidden = false;
+        generatePdfButton.hidden = false;
+        status.textContent = `Extracto consultado para ${mes}/${ano}.`;
     }
+
+    generatePdfButton.addEventListener('click', () => {
+        const mesSeleccionado = 
+            mesExtracto.options[mesExtracto.selectedIndex].textContent;
+
+        pdfPeriod.textContent = `${mesSeleccionado} ${anoExtracto.value}`;
+        pdfGenerateAt.textContent = new Intl.DateTimeFormat('es-CO', {
+            dateStyle: 'long',
+            timeStyle: 'medium',
+            timeZone: 'America/Bogota'
+        }).format(new Date());
+
+        pdfHeader.hidden = false;
+        window.print();
+    });
+
+    window.addEventListener('afterprint', () => {
+        pdfHeader.hidden = true;
+    });
+
+    anoExtracto.max = String(new Date().getFullYear() + 1);
+
+    extractoForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        status.textContent = 'Consultando el extracto...';
+
+        try {
+            await loadAccountingData(mesExtracto.value, anoExtracto.value);
+        } catch (error) {
+            console.error('Error al consultar el extracto:', error);
+            status.textContent = 
+                error instanceof Error ? error.message : 'No se pudo consultar el extracto.';
+        }
+    });
 
     async function restoreSession() {
         const sessionResponse = await fetch(`${API_BASE_URL}/api/auth/session`, {
@@ -69,8 +188,9 @@ if (LOCAL_ORIGINS.has(window.location.origin)) {
         googleButton.classList.add('is-hidden');
         status.textContent = `Sesión activa para ${sessionResult.usuario}.`;
 
-        await loadAccountingData();
+        extractoForm.hidden = false;
         logoutButton.hidden = false;
+        status.textContent = `Sesión activa para ${sessionResult.usuario}.`;
         return true;
     }
 
@@ -114,10 +234,10 @@ if (LOCAL_ORIGINS.has(window.location.origin)) {
                         return;
                     }
 
+                    extractoForm.hidden = false;
                     logoutButton.hidden = false;
                     googleButton.classList.add('is-hidden');
                     status.textContent = `Sesión creada para ${loginResult.usuario}.`;
-                    await loadAccountingData();                 
                 } catch (error) {
                     console.error('Error al iniciar sesión o consultar la API:', error);
                     status.textContent = 
@@ -155,6 +275,9 @@ if (LOCAL_ORIGINS.has(window.location.origin)) {
                 logoutButton.hidden = true;
                 accountingData.textContent = '';
                 accountingData.hidden = true;
+                extractoForm.hidden = true;
+                tablaContenedor.hidden = true;
+                extractoFilas.replaceChildren();
                 status.textContent = 'Sesión cerrada. Puedes iniciar sesión de nuevo.';
             } catch (error) {
                 console.error('Error al cerrar sesión:', error);

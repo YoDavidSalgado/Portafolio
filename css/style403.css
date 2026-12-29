@@ -138,3 +138,84 @@ header .nav-option:hover {
     }
 }
 
+@media print {
+    @page {
+        size: landscape;
+        margin: 6mm;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    header,
+    .four_zero_four_bg,
+    .contant_box_403 > h3,
+    .contant_box_403 > p,
+    #profileLink,
+    #contabilidadTitulo,
+    #contabilidadLocal > p,
+    #googleBtn,
+    #logoutButton,
+    #extractoForm,
+    #generatePdfButton {
+        display: none !important;
+    }
+
+    .page_403 {
+        min-height: 0;
+        display: block;
+        background: #fff;
+    }
+
+    .page_403 .row {
+        margin: 0;
+    }
+
+    .page_403 .container {
+        width: auto;
+        margin: 0;
+    }
+
+    .page_403 .col-sm-12,
+    .page_403 .col-sm-10 {
+        float: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .contant_box_403 {
+        margin: 0;
+    }
+
+    #pdfHeader {
+        display: block;
+    }
+
+    #extractoTablaContenedor table {
+        width: auto;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 6pt;
+        margin: 0 auto;
+    }
+
+    #extractoTablaContenedor th,
+    #extractoTablaContenedor td {
+        border: 1px solid #999;
+        padding: 3px;
+        text-align: left;
+        overflow-wrap: anywhere;
+        vertical-align: top;
+    }
+
+    #extractoTablaContenedor thead {
+        display: table-header-group;
+    }
+
+    #extractoTablaContenedor tr {
+        break-inside: avoid;
+    }
+}

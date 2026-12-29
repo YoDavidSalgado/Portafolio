@@ -89,6 +89,64 @@
                 <button id = "logoutButton" type = "button" hidden>
                     Cerrar sesión
                 </button>
+
+                <form id = "extractoForm" hidden>
+                    <label for = "mesExtracto">Mes del extracto</label>
+                    <select id = "mesExtracto" name = "mes" required>
+                        <option value = "" selected disabled>Selecciona un mes</option>
+                        <option value = "1">Enero</option>
+                        <option value = "2">Febrero</option>
+                        <option value = "3">Marzo</option>
+                        <option value = "4">Abril</option>
+                        <option value = "5">Mayo</option>
+                        <option value = "6">Junio</option>
+                        <option value = "7">Julio</option>
+                        <option value = "8">Agosto</option>
+                        <option value = "9">Septiembre</option>
+                        <option value = "10">Octubre</option>
+                        <option value = "11">Noviembre</option>
+                        <option value = "12">Diciembre</option>
+                    </select>
+
+                    <label for = "anoExtracto">Año</label>
+                    <input
+                        id = "anoExtracto"
+                        name = "ano"
+                        type = "number"
+                        min = "2026"
+                        value = "2027"
+                        required
+                    >
+
+                    <button type = "submit">Consultar extracto</button>
+                </form>
+
+                <button id = "generatePdfButton" type = "button" hidden>
+                    Generar PDF
+                </button>
+
+                <div id = "extractoTablaContenedor" hidden>
+                    <div id = "pdfHeader" hidden>
+                        <h2>Extracto contable</h2>
+                        <p>Período: <span id = "pdfPeriod"></span></p>
+                        <p>Generado: <time id = "pdfGeneratedAt"></time></p>
+                    </div>
+                    <table>
+                        <caption>Movimientos del extracto</caption>
+                        <thead>
+                            <tr>
+                                <th scope = "col">Deudor</th>
+                                <th scope = "col">Acreedor</th>
+                                <th scope = "col">Compra</th>
+                                <th scope = "col">Cuota</th>
+                                <th scope = "col">Valor</th>
+                                <th scope = "col">Día de pago</th>
+                                <th scope = "col">Entidad</th>
+                            </tr>
+                        </thead>
+                        <tbody id = "extractoFilas"></tbody>
+                    </table>
+                </div>
         
                 <pre id = "contabilidadData" hidden></pre>
             </section>
